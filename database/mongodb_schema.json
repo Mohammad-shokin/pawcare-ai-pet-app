@@ -1,0 +1,106 @@
+{
+  "database": "pawcare",
+  "collections": {
+    "users": {
+      "description": "Registered pet owners",
+      "fields": {
+        "_id": "ObjectId",
+        "name": "String",
+        "email": "String (unique)",
+        "password_hash": "String",
+        "plan": { "type": "String", "enum": ["Free", "Basic", "Premium"] },
+        "created_at": "ISODate",
+        "last_login": "ISODate"
+      },
+      "indexes": [{ "email": 1, "unique": true }]
+    },
+    "pets": {
+      "description": "Pet profiles linked to owner",
+      "fields": {
+        "_id": "ObjectId",
+        "owner_id": "ObjectId (ref: users)",
+        "name": "String",
+        "species": { "type": "String", "enum": ["Dog","Cat","Bird","Rabbit","Other"] },
+        "breed": "String",
+        "dob": "ISODate",
+        "weight_kg": "Number",
+        "color": "String",
+        "microchip": "String",
+        "status": { "type": "String", "enum": ["healthy","alert","critical"] },
+        "health_score": "Number (0-100)",
+        "diet": {
+          "type": "String",
+          "calories_per_day": "Number",
+          "meals_per_day": "Number"
+        },
+        "created_at": "ISODate"
+      },
+      "indexes": [{ "owner_id": 1 }]
+    },
+    "health_records": {
+      "description": "Timestamped health vitals and events",
+      "fields": {
+        "_id": "ObjectId",
+        "pet_id": "ObjectId (ref: pets)",
+        "recorded_at": "ISODate",
+        "vitals": {
+          "heart_rate_bpm": "Number",
+          "temperature_celsius": "Number",
+          "weight_kg": "Number",
+          "activity_pct": "Number (0-100)",
+          "respiratory_rate": "Number"
+        },
+        "notes": "String",
+        "recorded_by": { "type": "String", "enum": ["sensor","owner","vet"] }
+      },
+      "indexes": [{ "pet_id": 1, "recorded_at": -1 }]
+    },
+    "vaccinations": {
+      "description": "Vaccination records and schedules",
+      "fields": {
+        "_id": "ObjectId",
+        "pet_id": "ObjectId (ref: pets)",
+        "vaccine_name": "String",
+        "administered_date": "ISODate",
+        "next_due_date": "ISODate",
+        "administered_by": "String (vet name)",
+        "batch_number": "String",
+        "status": { "type": "String", "enum": ["done","upcoming","overdue"] },
+        "notes": "String"
+      },
+      "indexes": [{ "pet_id": 1 }, { "next_due_date": 1 }]
+    },
+    "reminders": {
+      "description": "Scheduled reminders for care tasks",
+      "fields": {
+        "_id": "ObjectId",
+        "pet_id": "ObjectId (ref: pets)",
+        "owner_id": "ObjectId (ref: users)",
+        "title": "String",
+        "type": { "type": "String", "enum": ["medication","vaccine","checkup","grooming","deworming","diet"] },
+        "scheduled_at": "ISODate",
+        "urgency": { "type": "String", "enum": ["low","medium","high"] },
+        "is_done": "Boolean",
+        "notes": "String",
+        "created_at": "ISODate"
+      },
+      "indexes": [{ "owner_id": 1, "scheduled_at": 1 }]
+    },
+    "ai_insights": {
+      "description": "AI-generated insights and anomaly logs",
+      "fields": {
+        "_id": "ObjectId",
+        "pet_id": "ObjectId (ref: pets)",
+        "generated_at": "ISODate",
+        "insight_type": { "type": "String", "enum": ["anomaly","recommendation","alert","forecast"] },
+        "severity": { "type": "String", "enum": ["info","warning","danger","success"] },
+        "title": "String",
+        "body": "String",
+        "model_version": "String",
+        "confidence": "Number (0-1)",
+        "acknowledged": "Boolean"
+      },
+      "indexes": [{ "pet_id": 1, "generated_at": -1 }]
+    }
+  }
+}

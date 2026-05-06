@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Flask
+instance/
+.webassets-cache
+
+# Node (if upgrading to React build later)
+node_modules/
+dist/
+.cache/
+
+# Database local files
+*.sqlite3
+*.db
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code
+.vscode/settings.json
+
+# Logs
+*.log
+logs/
+
+# ML model binaries (large files – store in Git LFS or cloud)
+*.pkl
+*.h5
+*.joblib
+*.pt
+*.pth
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
